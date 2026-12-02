@@ -2137,6 +2137,10 @@
       "required": false,
       "types": [
         {
+          "type": "anonymous_struct_initializer",
+          "named": true
+        },
+        {
           "type": "comptime_declaration",
           "named": true
         },
