@@ -254,20 +254,25 @@ module.exports = grammar({
 
     struct_declaration: ($) =>
       seq(
-        optional(choice('extern', 'packed')),
+        optional(choice('extern', 'packed', 'bitpack')),
         'struct',
         optional(seq('(', $.expression, ')')),
         '{',
         $._container_members,
         '}',
       ),
-
     opaque_declaration: ($) =>
-      seq(optional(choice('extern', 'packed')), 'opaque', '{', $._container_members, '}'),
+      seq(
+        optional(choice('extern', 'packed', 'bitpack')),
+        'opaque',
+        '{',
+        $._container_members,
+        '}',
+      ),
 
     enum_declaration: ($) =>
       seq(
-        optional(choice('extern', 'packed')),
+        optional(choice('extern', 'packed', 'bitpack')),
         'enum',
         optional(seq('(', $.expression, ')')),
         '{',
@@ -277,7 +282,7 @@ module.exports = grammar({
 
     union_declaration: ($) =>
       seq(
-        optional(choice('extern', 'packed')),
+        optional(choice('extern', 'packed', 'bitpack')),
         'union',
         optional(
           seq('(', choice(seq('enum', optional(seq('(', $.expression, ')'))), $.expression), ')'),
